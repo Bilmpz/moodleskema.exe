@@ -1,0 +1,31 @@
+name: Udgiv
+
+# Kører, når der pushes et versions-tag, fx v1.0.0. Bygger én moodleskema.exe og lægger den på en GitHub-release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test
+        run: dotnet test tests/Moodleskema.Tests/Moodleskema.Tests.csproj --filter "Category!=Live"
+      - name: Byg moodleskema.exe
+        run: dotnet publish src/Moodleskema/Moodleskema.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
+      - name: Opret release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create ${{ github.ref_name }} publish/moodleskema.exe --title "Moodleskema ${{ github.ref_name }}" --notes "Hent moodleskema.exe og dobbeltklik. Kræver Windows 10 eller 11 og intet andet."
+      - name: Udgiv releasen
+        # gh kan efterlade releasen som kladde, når filen uploades; gør den offentlig.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit ${{ github.ref_name }} --draft=false --latest
