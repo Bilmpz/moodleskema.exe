@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(MoodleskemaTfm)-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WPF and Windows Forms share type names (Application, Color …), so every file names its usings itself. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>moodleskema</AssemblyName>
+    <RootNamespace>Moodleskema</RootNamespace>
+    <AssemblyTitle>Moodleskema</AssemblyTitle>
+    <Description>Moodleskema ved uret</Description>
+    <ApplicationIcon>..\..\assets\moodleskema.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>da</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Moodleskema.Core\Moodleskema.Core.csproj" />
+  </ItemGroup>
+</Project>

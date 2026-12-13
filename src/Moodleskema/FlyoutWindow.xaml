@@ -1,0 +1,90 @@
+<Window x:Class="Moodleskema.FlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Moodleskema" Width="384" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="True"
+        FontFamily="{StaticResource TextFont}" FontSize="13"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Grid Margin="12">
+    <!-- The shadow sits on its own layer so the text above it stays crisp. -->
+    <Border CornerRadius="8" Background="{DynamicResource Surface}">
+      <Border.Effect>
+        <DropShadowEffect BlurRadius="24" ShadowDepth="4" Direction="270" Opacity="0.24" Color="Black" />
+      </Border.Effect>
+    </Border>
+    <Border CornerRadius="8" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1">
+      <StackPanel Margin="20,16,20,10">
+
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Text="Moodleskema" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+          <TextBlock x:Name="DateText" Grid.Column="1" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="12,0,0,0" />
+        </Grid>
+
+        <!-- The big card: what is going on now, or what comes next. -->
+        <Border Margin="0,14,0,0" CornerRadius="8" Background="{DynamicResource Card}"
+                BorderBrush="{DynamicResource Stroke}" BorderThickness="1">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="4" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Background="{DynamicResource StatusBrush}" CornerRadius="8,0,0,8" />
+            <StackPanel Grid.Column="1" Margin="14,12,16,14">
+              <TextBlock x:Name="HeroLabel" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource StatusBrush}" />
+              <TextBlock x:Name="HeroTitle" FontSize="20" FontWeight="SemiBold" FontFamily="{StaticResource DisplayFont}"
+                         Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+              <TextBlock x:Name="HeroCourse" Style="{StaticResource Label}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+              <WrapPanel x:Name="HeroDetails" Margin="0,10,0,0">
+                <TextBlock x:Name="HeroTime" FontSize="14" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <Border x:Name="HeroRoomChip" CornerRadius="4" Background="{DynamicResource StatusBack}" Padding="8,2" VerticalAlignment="Center">
+                  <TextBlock x:Name="HeroRoom" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" />
+                </Border>
+              </WrapPanel>
+              <Grid x:Name="Progress" Height="4" Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition x:Name="ProgressDone" Width="0*" />
+                  <ColumnDefinition x:Name="ProgressRest" Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.ColumnSpan="2" CornerRadius="2" Background="{DynamicResource Stroke}" />
+                <Border CornerRadius="2" Background="{DynamicResource StatusBrush}" />
+              </Grid>
+              <TextBlock x:Name="HeroAfter" Style="{StaticResource Sub}" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" />
+              <Button x:Name="SetupButton" Content="Indsæt kalenderlink" Style="{StaticResource AccentButton}"
+                      HorizontalAlignment="Left" Margin="0,12,0,0" Click="OnSettingsClick" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <StackPanel x:Name="Sections">
+          <TextBlock x:Name="TodayTitle" Text="I dag" Style="{StaticResource SectionTitle}" />
+          <StackPanel x:Name="TodayPanel" />
+
+          <TextBlock x:Name="NextDayTitle" Text="I morgen" Style="{StaticResource SectionTitle}" />
+          <StackPanel x:Name="NextDayPanel" />
+
+          <TextBlock x:Name="DeadlinesTitle" Text="Deadlines" Style="{StaticResource SectionTitle}" />
+          <StackPanel x:Name="DeadlinesPanel" />
+        </StackPanel>
+
+        <Border Height="1" Background="{DynamicResource Stroke}" Margin="0,14,0,6" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock x:Name="FooterText" Style="{StaticResource Sub}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <Button x:Name="MoodleButton" Grid.Column="1" Content="Moodle" Style="{StaticResource FlatButton}" Click="OnMoodleClick" />
+          <Button Grid.Column="2" Content="Opdatér" Style="{StaticResource FlatButton}" Click="OnRefreshClick" />
+          <Button Grid.Column="3" Content="Indstillinger" Style="{StaticResource FlatButton}" Click="OnSettingsClick" />
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
